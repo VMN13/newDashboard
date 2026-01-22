@@ -1,0 +1,153 @@
+/* App.css */
+
+.container {
+  max-width: 100%;
+  margin: 20px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  padding: 0 10px;
+   min-height: 480px; 
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-size: 24px;
+  color: #222;
+}
+
+.loader {
+  text-align: center;
+  font-size: 18px;
+  color: #777;
+}
+
+.error {
+  text-align: center;
+  font-size: 16px;
+  color: #b00020;
+  margin: 10px;
+}
+
+.content {
+  display: flex;
+  gap: 20px;
+}
+
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+}
+
+.table {
+  min-width: 600px;
+  height: 72vh;
+  width: auto;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead th {
+  padding: 12px 10px;
+  text-align: left;
+  background-color: #f4f6f8;
+  color: #586069;
+  font-weight: 600;
+  border-bottom: 1px solid #e1e4e8;
+  user-select: none;
+  font-size: 14px;
+}
+
+.table tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e1e4e8;
+  font-weight: 500;
+}
+
+.nameCol {
+  background-color: #f1f4f8;
+  color: #555;
+  font-weight: 600;
+  user-select: none;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.table tbody tr:hover {
+  background-color: #ddebf7;
+  cursor: pointer;
+}
+
+.table tbody tr.selected {
+  background-color: #ddebf7 !important;
+}
+
+.positive {
+  color: #4caf50;
+  font-weight: 700;
+}
+
+.negative {
+  color: #e53935;
+  font-weight: 700;
+}
+
+.cell-positive-bg {
+  background-color: #e7f5e9;
+}
+
+.cell-negative-bg {
+  background-color: #fbeaea;
+}
+
+.chart {
+  flex: 1 1 auto;
+  min-width: 300px;
+  min-height: 300px;
+  max-width: 100%;
+}
+
+.noSelection {
+  padding-top: 130px;
+  color: #999;
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 920px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .table-wrapper,
+  .chart {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    min-width: unset;
+    margin-bottom: 20px;
+  }
+
+
+.table {
+  min-width: 600px;
+  height: 22vh;
+  width: auto;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+}
