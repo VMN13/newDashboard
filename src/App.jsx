@@ -1,9 +1,8 @@
-
 import React, { useState, useEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
-const API_URL = "http://localhost/get.data.php";
+const API_URL = "https://newdashboard-c0a1fcd0db52.herokuapp.com";
 
 const getPercentClass = (val) => {
   const num = parseFloat(val);
@@ -20,14 +19,9 @@ export default function App() {
   const [selectedRow, setSelectedRow] = useState(null);
   const [chartHeight, setChartHeight] = useState(300);
 
-  // Динамический расчет высоты графика для iPhone и маленьких экранов
   useEffect(() => {
     function updateHeight() {
-      if (window.innerWidth <= 420) {
-        setChartHeight(420);
-      } else {
-        setChartHeight(635);
-      }
+      setChartHeight(window.innerWidth <= 420 ? 420 : 635);
     }
     updateHeight();
     window.addEventListener("resize", updateHeight);
@@ -50,13 +44,12 @@ export default function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  const row =
-    selectedRow !== null && data.length > 0 ? data[selectedRow] : null;
+  const row = selectedRow !== null && data.length > 0 ? data[selectedRow] : null;
 
   const chartOptions = row
     ? {
         chart: { type: "line", height: chartHeight },
-        title: { text: "" },
+        title: { text: row.name },
         xAxis: {
           categories: ["Текущий день", "Вчера", "Этот день недели"],
           labels: { style: { fontSize: "13px" } },
@@ -66,9 +59,9 @@ export default function App() {
           {
             name: row.name,
             data: [
-              parseFloat(row.current_day) || 0,
-              parseFloat(row.yesterday) || 0,
-              parseFloat(row.this_week_day) || 0,
+              Number(row.current_day) || 0,
+              Number(row.yesterday) || 0,
+              Number(row.this_week_day) || 0,
             ],
             color: "#2f7ed8",
             marker: { enabled: true },
@@ -84,15 +77,6 @@ export default function App() {
         },
       }
     : null;
-
-  const getCellBackground = (val, reference) => {
-    const v = parseFloat(val);
-    const r = parseFloat(reference);
-    if (isNaN(v) || isNaN(r)) return "";
-    if (v > r) return "cell-positive-bg";
-    if (v < r) return "cell-negative-bg";
-    return "";
-  };
 
   return (
     <div className="container">
@@ -116,10 +100,7 @@ export default function App() {
               <tbody>
                 {data.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan="4"
-                      style={{ textAlign: "center", padding: "12px" }}
-                    >
+                    <td colSpan="4" style={{ textAlign: "center", padding: "12px" }}>
                       Нет данных для отображения
                     </td>
                   </tr>
@@ -127,22 +108,16 @@ export default function App() {
                   data.map((item, idx) => {
                     const isSelected = idx === selectedRow;
                     const diffPercent = item.yesterday
-                      ? (
-                          ((item.current_day - item.yesterday) /
-                            item.yesterday) *
-                          100
-                        ).toFixed(0)
+                      ? (((item.current_day - item.yesterday) / item.yesterday) * 100).toFixed(0)
                       : 0;
                     const percentClass = getPercentClass(diffPercent);
                     const thisWeekBg =
                       item.this_week_day && item.current_day
-                        ? parseFloat(item.this_week_day) >
-                          parseFloat(item.current_day)
+                        ? parseFloat(item.this_week_day) > parseFloat(item.current_day)
                           ? "cell-negative-bg"
-                          : parseFloat(item.this_week_day) <
-                              parseFloat(item.current_day)
-                            ? "cell-positive-bg"
-                            : ""
+                          : parseFloat(item.this_week_day) < parseFloat(item.current_day)
+                          ? "cell-positive-bg"
+                          : ""
                         : "";
 
                     return (
@@ -155,9 +130,7 @@ export default function App() {
                         <td>{Number(item.current_day).toLocaleString()}</td>
                         <td>{Number(item.yesterday).toLocaleString()}</td>
                         <td className={`${percentClass} ${thisWeekBg}`}>
-                          {item.this_week_day
-                            ? Number(item.this_week_day).toLocaleString()
-                            : "-"}
+                          {item.this_week_day ? Number(item.this_week_day).toLocaleString() : "-"}
                         </td>
                       </tr>
                     );
@@ -168,13 +141,7 @@ export default function App() {
           </div>
 
           <div className="chart">
-            {row ? (
-              <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-            ) : (
-              <div className="noSelection">
-                Выберите строку для отображения графика
-              </div>
-            )}
+            {row ? <HighchartsReact highcharts={Highcharts} options={chartOptions} /> : <div>Выберите строку для отображения графика</div>}
           </div>
         </div>
       )}
