@@ -7,14 +7,16 @@
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
   min-width: 320px; /* предотвращает слишком сжатое состояние на моб. */
   background-color: #f0f4fa; /* легкий фоновый цвет */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   box-sizing: border-box;
@@ -32,7 +34,8 @@ table {
   width: 100%;
 }
 
-th, td {
+th,
+td {
   text-align: left;
   vertical-align: middle;
   font-weight: normal;
@@ -44,7 +47,10 @@ a {
   color: inherit;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
   background: none;
@@ -58,10 +64,10 @@ button, input, select, textarea {
 .container {
   max-width: 100%;
   margin: 20px auto;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: #333;
   padding: 0 10px;
-  min-height: 400px; 
+  min-height: 400px;
 }
 
 .title {
@@ -109,7 +115,6 @@ button, input, select, textarea {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 10px;
-  
 }
 
 .table {
@@ -194,21 +199,17 @@ button, input, select, textarea {
 }
 
 @media (max-width: 920px) {
-
-
-
-  
-html, body {
-  height: 100%;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f4fa;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #333;
- overflow-y: auto;
- overflow-x: auto;
-}
-
+  html,
+  body {
+    height: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4fa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #333;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
 
   .content {
     flex-direction: column;
@@ -223,44 +224,37 @@ html, body {
     margin-bottom: 20px;
   }
 
-
   .footer {
-  text-align: center;
-  margin-top: 2vh;
-  font-weight: 700;
-  font-size: 22px;
-  padding: 10px;
-  color: #222;
-  background-color: rgb(47, 126, 216, 0.1);
-  border-radius: 10px;
-}
+    text-align: center;
+    margin-top: 2vh;
+    font-weight: 700;
+    font-size: 22px;
+    padding: 10px;
+    color: #222;
+    background-color: rgb(47, 126, 216, 0.1);
+    border-radius: 10px;
+  }
 
+  .table {
+    min-width: 600px;
+    height: 22vh;
+    width: auto;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    border-spacing: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
 
-
-
-.table {
-  min-width: 600px;
-  height: 22vh;
-  width: auto;
-  background-color: #fff;
-  border-radius: 5px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
-  border-spacing: 0;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-
-.title {
-  text-align: center;
-  margin-bottom: 16px;
-  font-weight: 700;
-  font-size: 3.5vh;
-  padding: 20px;
-  color: #222;
-  background-color: rgb(47, 126, 216, 0.1);
-  border-radius: 10px;
-
-}
-
+  .title {
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 3.5vh;
+    padding: 20px;
+    color: #222;
+    background-color: rgb(47, 126, 216, 0.1);
+    border-radius: 10px;
+  }
 }

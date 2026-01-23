@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
-const API_URL = "https://newdashboard-62be32282d40.herokuapp.com/get.data.php"; // замените на полный URL, если нужно
+const API_URL = "http://localhost/get.data.php";
 
 const getPercentClass = (val) => {
   const num = parseFloat(val);
