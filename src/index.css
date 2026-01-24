@@ -25,6 +25,7 @@ body,
 body {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+  overflow-y: hidden; /* Убираем вертикальный скролл в ПК версии */
 }
 
 /* Убираем дефолтные стили у таблиц */
@@ -207,7 +208,7 @@ textarea {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color: #333;
-    overflow-y: auto;
+    overflow-y: auto; /* Оставляем вертикальный скролл в мобильной версии */
     overflow-x: auto;
   }
 
@@ -215,7 +216,7 @@ textarea {
     flex-direction: column;
   }
 
-    .table-wrapper {
+  .table-wrapper {
     width: 100%;
     display: flex;
     justify-content: flex-start; /* Изменено с center на flex-start, чтобы таблица начиналась слева и прокручивалась правильно */
@@ -246,17 +247,14 @@ textarea {
     padding: 6px 4px; /* Уменьшены отступы */
     font-size: 12px;
   }
- 
+
   .chart {
     width: 100%;
     display: flex;
-    
     justify-content: center;
     min-width: unset;
     margin-bottom: 20px;
   }
-
-  
 
   .footer {
     text-align: center;
@@ -290,5 +288,41 @@ textarea {
     color: #222;
     background-color: rgb(47, 126, 216, 0.1);
     border-radius: 10px;
+  }
+}
+
+@media (max-width: 920px) and (orientation: landscape) {
+  .content {
+    flex-direction: row; /* Горизонтальное расположение таблицы и графика в landscape */
+    gap: 10px;
+    overflow-x: auto; /* Поддержка горизонтальной прокрутки, если не помещается */
+    width: 100%;
+  }
+
+  .table-wrapper {
+    flex: 0 0 50%; /* Занимает 50% ширины */
+    max-width: 50%;
+    min-width: 300px; /* Минимум для удобочитаемости */
+    margin-bottom: 0; /* Убираем нижний отступ, так как горизонтально */
+  }
+
+  .table {
+    min-width: 100%; /* Растягивается на всю ширину родителя */
+    height: auto; /* Высота по содержимому */
+    font-size: 13px; /* Чуть уменьшенный шрифт для landscape */
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 8px 6px; /* Уменьшенные отступы для landscape */
+    font-size: 13px;
+  }
+
+  .chart {
+    flex: 0 0 50%; /* Занимает 50% ширины */
+    max-width: 50%;
+    min-width: 300px; /* Минимум для удобочитаемости */
+    min-height: 320px; /* Достаточная высота для графика */
+    margin-bottom: 0; /* Убираем нижний отступ */
   }
 }

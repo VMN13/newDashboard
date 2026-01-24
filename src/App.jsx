@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import MobileScrollHandler from './MobileScrollHandler';
 const API_URL = "https://newdashboard-c0a1fcd0db52.herokuapp.com";
-
+import Preloader from './Preloader'; // Импорт нового компонента
 const getPercentClass = (val) => {
   const num = parseFloat(val);
   if (isNaN(num)) return "";
@@ -88,7 +88,7 @@ export default function App() {
     <div className="container">
       <h1 className="title">Твой новый дашборд!</h1>
    <MobileScrollHandler selectedRow={selectedRow} onBackToTable={handleBackToTable} />
-      {loading && <div className="loader">Загрузка данных...</div>}
+      {loading && <Preloader />} {/* Замена на новый компонент */}
       {error && <div className="error">{error}</div>}
 
       {!loading && !error && (

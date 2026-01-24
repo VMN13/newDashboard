@@ -1,0 +1,58 @@
+.preloader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.preloader-icon {
+  animation: spin 2s linear infinite, pulse 1.5s ease-in-out infinite alternate;
+  margin-bottom: 20px;
+}
+
+.preloader-icon svg {
+  display: block;
+}
+
+.preloader-text {
+  font-size: 16px;
+  color: #777;
+  font-weight: 500;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Анимация вращения */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Анимация пульсации */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Анимация появления текста */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
