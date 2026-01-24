@@ -1,0 +1,87 @@
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #f0f4fa 0%, #e0e7f0 100%); /* Градиентный фон */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.splash-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.splash-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  text-align: center;
+  color: #333;
+}
+
+.splash-icon {
+  animation: spin 2s linear infinite, pulse 1.5s ease-in-out infinite alternate;
+  margin-bottom: 30px;
+}
+
+.splash-icon svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.splash-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #222;
+  animation: fadeInUp 1s ease-out;
+}
+
+.splash-subtitle {
+  font-size: 16px;
+  color: #777;
+  font-weight: 500;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+/* Анимация вращения */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Анимация пульсации */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Анимация появления текста */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

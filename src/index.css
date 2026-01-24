@@ -1,4 +1,5 @@
-/* App.css */
+/* Исправленный CSS для таблицы и графика согласно вашему примеру и скриншоту */
+
 *,
 *::before,
 *::after {
@@ -14,8 +15,8 @@ body,
   padding: 0;
   height: 100%;
   width: 100%;
-  min-width: 320px; /* предотвращает слишком сжатое состояние на моб. */
-  background-color: #f0f4fa; /* легкий фоновый цвет */
+  min-width: 320px;
+  background-color: #f0f4fa;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -25,60 +26,27 @@ body,
 body {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
-  overflow-y: hidden; /* Убираем вертикальный скролл в ПК версии */
-}
-
-/* Убираем дефолтные стили у таблиц */
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-  width: 100%;
-}
-
-th,
-td {
-  text-align: left;
-  vertical-align: middle;
-  font-weight: normal;
-}
-
-/* Убираем подчеркивание ссылок и стандартный стиль для кнопок и полей – если они появятся */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  outline: none;
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+  overflow-y: hidden; /* Вертикальный скролл скрыт на ПК */
 }
 
 .container {
   max-width: 100%;
   margin: 20px auto;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #333;
   padding: 0 10px;
   min-height: 400px;
+  color: #333;
 }
 
 .title {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 2vh;
   font-weight: 700;
   font-size: 5vh;
   padding: 20px;
   color: #222;
-  background-color: rgb(47, 126, 216, 0.1);
+  background-color: rgba(47, 126, 216, 0.1);
   border-radius: 10px;
 }
 
@@ -89,7 +57,7 @@ textarea {
   font-size: 30px;
   padding: 10px;
   color: #222;
-  background-color: rgb(47, 126, 216, 0.1);
+  background-color: rgba(47, 126, 216, 0.1);
   border-radius: 10px;
 }
 
@@ -108,7 +76,8 @@ textarea {
 
 .content {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .table-wrapper {
@@ -116,89 +85,128 @@ textarea {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 10px;
+  width: 100%;
 }
 
 .table {
-  min-width: 600px;
-  height: 70vh;
-  width: auto;
+  width: 100%;
+  border-collapse: collapse;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
-  border-spacing: 0;
-  border-collapse: collapse;
   font-size: 14px;
+  table-layout: fixed;
 }
 
 .table thead th {
-  padding: 12px 10px;
-  text-align: left;
-  background-color: #f4f6f8;
-  color: #586069;
+  padding: 10px 15px;
+  background-color: #dcdee1; /* Цвет заголовка как на скрине */
+  color: #788595;
   font-weight: 600;
-  border-bottom: 1px solid #e1e4e8;
+  border-bottom: 1px solid #c0cad8;
   user-select: none;
   font-size: 14px;
-}
-
-.table tbody td {
-  padding: 10px 8px;
-  border-bottom: 1px solid #e1e4e8;
-  font-weight: 500;
+  white-space: nowrap;
+  text-align: left;
 }
 
 .nameCol {
-  background-color: #f1f4f8;
-  color: #555;
+  background-color: #f9fafc; /* светло-серый, чуть светлее чем before */
+  color: #535868;
   font-weight: 600;
   user-select: none;
+  width: 40%;
+  padding-left: 15px;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 14px;
 }
 
+.numberCell {
+  text-align: right;
+  padding-right: 15px;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Верхняя строка - выручка */
+.top-row td {
+  font-weight: 700;
+  font-size: 14px;
+  background-color: #f9fafc;
+  border-top: 2px solid #c8d0db;
+  border-bottom: none;
+  white-space: nowrap;
+  color: #3d424d;
+}
+
+/* Отступы для верхней строки */
+.top-row td.numberCell {
+  padding-right: 20px;
+}
+
+/* Строка с графиком */
+.chart-row td.chart-cell {
+  padding: 0;
+  background-color: #fff;
+  border-top: none;
+  border-bottom: 1px solid #e1e4e8;
+  height: 260px;
+}
+
+/* График растягивается на всю ширину */
+.chart-row td.chart-cell > div {
+  width: 100%;
+  height: 100%;
+}
+
+/* Чередование цвета строк */
 .table tbody tr:nth-child(even) {
   background-color: #fafafa;
 }
 
+/* Выделяем выбранную строку */
+.selected {
+  background-color: #ddebf7 !important;
+}
+
+/* Цвета и фон для % положительных значений */
+.positive {
+  color: #3ac28d;
+  background-color: #d8f6ef;
+  font-weight: 700;
+}
+
+/* Цвета и фон для % отрицательных значений */
+.negative {
+  color: #ef3737;
+  background-color: #f9dbdb;
+  font-weight: 700;
+}
+
+/* Цвета и фон для 0% или нейтральных */
+.neutral, .numberCell.neutral {
+  color: #6e7f9a;
+  background-color: #f1f3f6;
+}
+
+/* Дополнительные заливки */
+.cell-positive-bg {
+  background-color: #ddf1de;
+}
+
+.cell-negative-bg {
+  background-color: #faebe9;
+}
+
+/* Ховер для строк */
 .table tbody tr:hover {
   background-color: #ddebf7;
   cursor: pointer;
 }
 
-.table tbody tr.selected {
-  background-color: #ddebf7 !important;
-}
-
-.positive {
-  color: #4caf50;
-  font-weight: 700;
-}
-
-.negative {
-  color: #e53935;
-  font-weight: 700;
-}
-
-.cell-positive-bg {
-  background-color: #e7f5e9;
-}
-
-.cell-negative-bg {
-  background-color: #fbeaea;
-}
-
-.chart {
-  flex: 1 1 auto;
-  min-width: 300px;
-  min-height: 300px;
-  max-width: 100%;
-}
-
-.noSelection {
-  padding-top: 130px;
-  color: #999;
-  text-align: center;
-  font-style: italic;
-}
-
+/* Мобильная версия */
 @media (max-width: 920px) {
   html,
   body {
@@ -208,7 +216,7 @@ textarea {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color: #333;
-    overflow-y: auto; /* Оставляем вертикальный скролл в мобильной версии */
+    overflow-y: auto;
     overflow-x: auto;
   }
 
@@ -218,111 +226,30 @@ textarea {
 
   .table-wrapper {
     width: 100%;
-    display: flex;
-    justify-content: flex-start; /* Изменено с center на flex-start, чтобы таблица начиналась слева и прокручивалась правильно */
-    min-width: unset;
-    margin-bottom: 20px;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .table {
-    min-width: 500px; /* Уменьшено с 600px до 500px для лучшего размещения на узких экранах */
-    height: 22vh;
-    width: auto;
-    background-color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
-    border-spacing: 0;
-    border-collapse: collapse;
-    font-size: 12px; /* Уменьшен шрифт для компактности */
-  }
-
-  .table thead th {
-    padding: 8px 5px; /* Уменьшены отступы */
-    font-size: 12px;
-  }
-
-  .table tbody td {
-    padding: 6px 4px; /* Уменьшены отступы */
-    font-size: 12px;
-  }
-
-  .chart {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    min-width: unset;
     margin-bottom: 20px;
   }
 
-  .footer {
-    text-align: center;
-    margin-top: 2vh;
-    font-weight: 700;
-    font-size: 22px;
-    padding: 10px;
-    color: #222;
-    background-color: rgb(47, 126, 216, 0.1);
-    border-radius: 10px;
-  }
-
   .table {
-    min-width: 600px;
-    height: 22vh;
-    width: auto;
-    background-color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
-    border-spacing: 0;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-
-  .title {
-    text-align: center;
-    margin-bottom: 16px;
-    font-weight: 700;
-    font-size: 3.5vh;
-    padding: 20px;
-    color: #222;
-    background-color: rgb(47, 126, 216, 0.1);
-    border-radius: 10px;
-  }
-}
-
-@media (max-width: 920px) and (orientation: landscape) {
-  .content {
-    flex-direction: row; /* Горизонтальное расположение таблицы и графика в landscape */
-    gap: 10px;
-    overflow-x: auto; /* Поддержка горизонтальной прокрутки, если не помещается */
-    width: 100%;
-  }
-
-  .table-wrapper {
-    flex: 0 0 50%; /* Занимает 50% ширины */
-    max-width: 50%;
-    min-width: 300px; /* Минимум для удобочитаемости */
-    margin-bottom: 0; /* Убираем нижний отступ, так как горизонтально */
-  }
-
-  .table {
-    min-width: 100%; /* Растягивается на всю ширину родителя */
-    height: auto; /* Высота по содержимому */
-    font-size: 13px; /* Чуть уменьшенный шрифт для landscape */
+    min-width: 500px;
+    font-size: 12px;
   }
 
   .table thead th,
   .table tbody td {
-    padding: 8px 6px; /* Уменьшенные отступы для landscape */
-    font-size: 13px;
+    padding: 6px 8px;
+    font-size: 12px;
   }
 
-  .chart {
-    flex: 0 0 50%; /* Занимает 50% ширины */
-    max-width: 50%;
-    min-width: 300px; /* Минимум для удобочитаемости */
-    min-height: 320px; /* Достаточная высота для графика */
-    margin-bottom: 0; /* Убираем нижний отступ */
+  .chart-row td.chart-cell {
+    height: 180px;
+  }
+
+  .footer {
+    font-size: 22px;
+  }
+
+  .title {
+    font-size: 3.5vh;
   }
 }
