@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-
+import MobileScrollHandler from './MobileScrollHandler';
 const API_URL = "https://newdashboard-c0a1fcd0db52.herokuapp.com";
 
 const getPercentClass = (val) => {
@@ -12,6 +12,12 @@ const getPercentClass = (val) => {
   return "";
 };
 
+
+  const handleBackToTable = () => {
+    // Опционально: можно добавить логику, например, сбросить selectedRow или что-то еще
+    // setSelectedRow(null); // Если нужно
+  };
+
 export default function App() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +27,7 @@ export default function App() {
 
   useEffect(() => {
     function updateHeight() {
-      setChartHeight(window.innerWidth <= 420 ? 420 : 635);
+      setChartHeight(window.innerWidth <= 420 ? 420 : 687);
     }
     updateHeight();
     window.addEventListener("resize", updateHeight);
@@ -81,7 +87,7 @@ export default function App() {
   return (
     <div className="container">
       <h1 className="title">Твой новый дашборд!</h1>
-
+   <MobileScrollHandler selectedRow={selectedRow} onBackToTable={handleBackToTable} />
       {loading && <div className="loader">Загрузка данных...</div>}
       {error && <div className="error">{error}</div>}
 

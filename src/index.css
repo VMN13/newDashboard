@@ -25,6 +25,7 @@ body,
 body {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+  overflow: hidden;
 }
 
 /* Убираем дефолтные стили у таблиц */
