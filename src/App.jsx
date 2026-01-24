@@ -27,7 +27,7 @@ export default function App() {
 
   useEffect(() => {
     function updateHeight() {
-      setChartHeight(window.innerWidth <= 420 ? 420 : 750);
+      setChartHeight(window.innerWidth <= 420 ? 420 : 450);
     }
     updateHeight();
     window.addEventListener("resize", updateHeight);
@@ -53,38 +53,39 @@ export default function App() {
   const row = selectedRow !== null && data.length > 0 ? data[selectedRow] : null;
 
   const chartOptions = row
-    ? {
-        chart: { type: "line", height: chartHeight },
-        title: { text: null },
-        xAxis: {
-          categories: ["Текущий день", "Вчера", "Этот день недели"],
-          labels: { style: { fontSize: "12px" } },
-          lineColor: "#ccc",
-          tickLength: 0,
-        },
-        yAxis: {
-          title: { text: "" },
-          gridLineWidth: 1,
-          min: 0,
-          labels: { style: { fontSize: "12px" } },
-        },
-        series: [{
-          name: row.name,
-          data: [
-            Number(row.current_day) || 0,
-            Number(row.yesterday) || 0,
-            Number(row.this_week_day) || 0,
-          ],
-          color: "#3ac28d",
-          marker: { enabled: true, radius: 4 },
-          lineWidth: 2,
-          states: { hover: { enabled: true } }
-        }],
-        credits: { enabled: false },
-        legend: { enabled: false },
-        tooltip: { shared: true, valueDecimals: 0 }
-      }
-    : null;
+  ? {
+      chart: { type: "line", height: chartHeight },
+      title: { text: null },
+      xAxis: {
+        // Убираем подписи по оси X, чтобы не дублировать с таблицей
+        categories: ["", "", ""],
+        labels: { enabled: false },  // Отключаем подписи на оси X
+        lineColor: "#ccc",
+        tickLength: 0,
+      },
+      yAxis: {
+        title: { text: "" },
+        gridLineWidth: 1,
+        min: 0,
+        labels: { style: { fontSize: "12px" } },
+      },
+      series: [{
+        name: row.name,
+        data: [
+          Number(row.current_day) || 0,
+          Number(row.yesterday) || 0,
+          Number(row.this_week_day) || 0,
+        ],
+        color: "#3ac28d",
+        marker: { enabled: true, radius: 4 },
+        lineWidth: 2,
+        states: { hover: { enabled: true } }
+      }],
+      credits: { enabled: false },
+      legend: { enabled: false },
+      tooltip: { shared: true, valueDecimals: 0 }
+    }
+  : null;
 
   const handleSplashFinish = () => setShowSplash(false);
 
