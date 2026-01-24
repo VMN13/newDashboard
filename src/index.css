@@ -25,7 +25,6 @@ body,
 body {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
-  overflow: hidden;
 }
 
 /* Убираем дефолтные стили у таблиц */
@@ -216,14 +215,48 @@ textarea {
     flex-direction: column;
   }
 
-  .table-wrapper,
+    .table-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start; /* Изменено с center на flex-start, чтобы таблица начиналась слева и прокручивалась правильно */
+    min-width: unset;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table {
+    min-width: 500px; /* Уменьшено с 600px до 500px для лучшего размещения на узких экранах */
+    height: 22vh;
+    width: auto;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+    border-spacing: 0;
+    border-collapse: collapse;
+    font-size: 12px; /* Уменьшен шрифт для компактности */
+  }
+
+  .table thead th {
+    padding: 8px 5px; /* Уменьшены отступы */
+    font-size: 12px;
+  }
+
+  .table tbody td {
+    padding: 6px 4px; /* Уменьшены отступы */
+    font-size: 12px;
+  }
+ 
   .chart {
     width: 100%;
     display: flex;
+    
     justify-content: center;
     min-width: unset;
     margin-bottom: 20px;
   }
+
+  
 
   .footer {
     text-align: center;
